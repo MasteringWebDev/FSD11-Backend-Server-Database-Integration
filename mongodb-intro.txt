@@ -1,0 +1,205 @@
+# Databases:
+  - Organized collection of data
+  - Used to store and manage application data "permanently"
+
+  - Why?
+    - Store data permanently
+    - Retrieve data whenever required
+    - Update existing data
+    - Delete unwanted data
+    - Manage large amount of data
+
+  - Types of Databases
+    1. Relational Databases
+      - a.k.a SQL Databases
+    2. Non-relational Databases
+      - a.k.a NoSQL Databases
+
+  - SQL Databases
+    - Fixed structure
+    - Categorized in "Tables"
+      - Individual records are stored in "Rows"
+      - Fields are represented as "Column" headers
+    - Examples:
+      - MySQL
+      - PostgreSQL
+      - Oracle Databases
+      - Microsoft SQL Server
+    - Additional note:
+      - 1 Databases can have 'n' Tables
+      - 1 Table can have 'n' Rows (Individual records)
+
+  - NoSQL Databases
+    - Flexible structure 
+    - Categorized in "Collections"
+      - Individual records are stored in "Documents"
+      - Fields are represented as JSON properties (BSON)
+    - Examples:
+      - MongoDB
+      - Cassandra
+      - CouchDB
+      - AWS DynamoDB
+    - Additional note:
+      - 1 Databases can have 'n' Collections
+      - 1 Collection can have 'n' Documents
+
+  - SQL vs NoSQL
+    - SQL: 
+      - Fixed data structure
+      - Better for highly related data
+      - Data structure rarely changes
+      - When to choose?
+        - Banking Application
+        - Inventory Management
+        - Financial Application
+    - NoSQL
+      - Flexible data structures
+      - Better for rapidly changing data
+      - Different documents can store different data
+      - When to choose?
+        - Social Media Application
+        - Chat Application
+        - Content Management Systems
+
+  - MongoDB
+    - NoSQL Databases 
+    - Data will be stored as Collections and Documents
+
+    - Collection: Group of related documents
+    - Document:
+      - Used to store indiviual records
+      - Stored in BSON format (Binary JSON)
+      - Automatically adds a '_id' field to each document during creation to uniquely identify it (Type of _id is 'ObjectId')
+
+    - JSON vs BSON
+      - JSON: 
+        - Text-based data format (Human readable)
+        - Used to exchange data between client and server
+      - BSON (Binary JSON):
+        - Binary representation of JSON
+        - Faster to read and write
+        - Supports more data types than JSON
+          - ObjectId: Unique document identifier
+          - String, Boolean, undefined, null: Similar to JS data types
+          - Int32: 32-bit Integer
+          - Int64: 64-bit Integer
+          - Double: 64-bit Decimal number 
+          - Decimal128: 128-bit Decimal number
+          - Object, Array: Similar to JS
+
+    - Multiple products:
+      1. MongoDB Atlas
+        - Cloud-hosted MongoDB databases
+        - No installation required
+        - Create and manage databases online
+        - https://www.mongodb.com/cloud/atlas/register
+      2. MongoDB Compass
+        - Official GUI (Graphical User Interface)
+        - Used to visually manage MongoDB databases
+        - https://www.mongodb.com/products/tools/compass
+      3. MongoDB Shell (mongosh)
+        - CLI (Command Line Interface)
+        - Used to execute MongoDB commands
+        - https://www.mongodb.com/try/download/shell
+      
+    - To setup MongoDB locally
+      - Download MongoDB Community Server 
+      - https://www.mongodb.com/try/download/community
+      - [A] macOS / Linux
+        1. Install Homebrew
+            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+        2. Install MongoDB Community
+            brew tap mongodb/brew
+            brew install mongodb-community
+
+        3. Start MongoDB Server
+            brew services start mongodb-community
+
+        3. MongoDB starts automatically
+          - Verify
+            mongosh
+
+          - If mongosh does NOT open
+            1. Check services
+              brew services list
+            2. Start MongoDB again
+              brew services start mongodb-community
+            3. Fallback
+              mongod
+
+      - [B] Windows
+        1. Download MongoDB Community Server
+          https://www.mongodb.com/try/download/community
+
+        2. During Installation
+          - Complete Setup
+          - Install MongoDB as a Service
+          - Install MongoDB Compass
+
+        3. MongoDB starts automatically
+          - Verify
+            mongosh
+          - If mongosh does NOT open
+            net start MongoDB
+            OR
+            services.msc -> MongoDB Server -> Start
+
+    - MongoDB Operations
+      - Database Operations
+        - Show databases
+          - show dbs
+        - Current database
+          - db
+        - Create/ Switch database
+          - use dbname
+        - Delete a database
+          - db.dropDatabase()
+      - Collection Operation
+        - Show collections
+          - show collections
+        - Create collection
+          - db.createCollection('collection1')
+        - Delete collection
+          - db.collection1.drop()
+      - Document operations
+        - Insert document
+          - Single
+            - db.collection1.insertOne({ p1: v1, p2: v2 })
+          - Multiple
+            - db.collection1.insertMany([
+                { p1: v1, p2: v2 },
+                { p1: v1, p2: v2 }
+              ])
+
+        - Find document(s)
+          - All
+            - db.collection1.find()
+          - One
+            - db.collection1.findOne()
+          - Query
+            - Equal
+              - db.collection1.find({ p1: v1 })
+              - db.collection1.findOne({ title: v2 })
+            - Query operators:
+              - Greater than ($gt)
+              - Lesser than ($lt)
+              - Greater than or equals to ($gte)
+              - Lesser than or equals to ($lte)
+              - In ($in)
+              - RegEx ($regex)
+
+        - Update document
+          - Single
+            - db.collection1.updateOne({ "query" }, { "update" })
+          - Multiple
+            - db.collection1.updateMany({ "query" }, { "update" })
+          - Update operators
+            - Update a field ($set)
+            - Increases or decreases a numeric value ($inc)
+
+        - Delete document
+          - Single
+            - db.collection1.deleteOne({ "query" })
+          - Multiple
+            - db.collection1.deleteMany({ "query" })
