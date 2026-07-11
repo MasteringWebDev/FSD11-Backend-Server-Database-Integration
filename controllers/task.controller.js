@@ -25,11 +25,24 @@ export const getTask = async (req, res) => {
     const task = await taskCollection().findOne({
       _id: new ObjectId(id)
     })
+    if(!task) {
+      return res.status(404).json({
+        status: 'FAILED',
+        message: 'Task not found'
+      })
+    }
+
     res.json({
       status: 'SUCCESS',
       data: task
     })
   } catch (error) {
+    if(error.message.includes('input must be a 24 character hex string')) {
+      return res.status(400).json({
+        status: 'FAILED',
+        message: 'Task _id is invalid'
+      })
+    }
     res.status(500).json({
       status: 'FAILED',
       message: 'Something went wrong'
